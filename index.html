@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e9e7dc"><meta name="description" content="Astray — лабиринт библиотечных коридоров.">
-<title>Astray — Библиотечные коридоры</title>
+<meta name="theme-color" content="#e9e7dc"><meta name="description" content="Астрай — странствіе сквозь книжныя чертоги.">
+<title>Астрай — Книжныя чертоги</title>
 <script src="Box2dWeb.min.js"></script><script src="Three.js"></script><script src="keyboard.js"></script>
 <script src="jquery.js"></script><script src="maze.js"></script><script src="library-shelves.js"></script><script src="game.js"></script>
 <style>
@@ -17,7 +17,7 @@ canvas{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0}
 .header-note{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .header-note span{padding:8px 0 7px;border-bottom:3px solid var(--accent);color:var(--ink)}
 #level{position:fixed;z-index:2;top:96px;right:clamp(18px,4vw,58px);padding:9px 13px 8px;color:var(--ink);background:var(--paper);border:1px solid var(--line);font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-#level::before{content:"ПРОХОЖДЕНИЕ";display:block;margin-bottom:6px;color:var(--muted);font-size:8px;font-weight:400;letter-spacing:.15em}
+#level::before{content:"СТУПЕНЬ";display:block;margin-bottom:6px;color:var(--muted);font-size:8px;font-weight:400;letter-spacing:.15em}
 .site-footer{position:fixed;z-index:2;inset:auto 0 0;min-height:48px;padding:11px clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(233,231,220,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);color:var(--muted);font-size:10px;letter-spacing:.04em}
 .help-copy{display:flex;align-items:center;gap:9px}kbd{min-width:23px;padding:4px 6px;display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:2px;color:var(--ink);background:var(--paper-light);font:10px/1 var(--sans);text-align:center}
 .footer-index{font:12px var(--serif);letter-spacing:.04em;color:var(--ink)}
@@ -32,12 +32,12 @@ canvas{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style></head>
 <body>
-<header class="site-header" aria-label="Заголовок игры"><div class="brand"><div class="brand-name">Астрай</div><div class="brand-caption">Библиотечные коридоры</div></div><div class="header-note"><span>Игра</span><div class="edition">Цифровая коллекция · № 01</div></div></header>
-<div id="level">Level 1</div>
+<header class="site-header" aria-label="Заголовок игры"><div class="brand"><div class="brand-name">Астрай</div><div class="brand-caption">Книжныя чертоги</div></div><div class="header-note"><span>Забава</span><div class="edition">Цифровое собраніе · № 01</div></div></header>
+<div id="level">Ступень 1</div>
 <div id="instructions" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
-<div class="instructions-kicker">Электронная библиотека · Игровой зал</div><h1 id="instructions-title">Путешествие между стеллажами</h1>
-<p>Проведите шар через библиотечные коридоры и найдите выход. С каждым пройденным лабиринтом пространство становится больше.</p>
-<div class="instructions-rule"></div><div class="instructions-controls" aria-label="Управление"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>или</span><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
-<div class="instructions-hint">Удерживайте клавишу I, чтобы снова открыть эту памятку.</div></div>
-<footer class="site-footer"><div class="help-copy"><kbd>I</kbd><span>Удерживайте для просмотра правил</span></div><div class="footer-index">АСТРАЙ — КОЛЛЕКЦИЯ ИГР</div></footer>
+<div class="instructions-kicker">Электронная библіотека · Чертогъ забавъ</div><h1 id="instructions-title">Странствіе межъ книжныхъ стеллажей</h1>
+<p>Проведите шаръ сквозь книжныя чертоги и обрѣтите выходъ. Съ каждымъ пройденнымъ лабиринтомъ чертоги становятся просторнѣе.</p>
+<div class="instructions-rule"></div><div class="instructions-controls" aria-label="Управленіе"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>или</span><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></div>
+<div class="instructions-hint">Удерживайте клавишу I, дабы вновь отверзть сію памятку.</div></div>
+<footer class="site-footer"><div class="help-copy"><kbd>I</kbd><span>Удерживайте, дабы узрѣть правила</span></div><div class="footer-index">АСТРАЙ — СОБРАНІЕ ЗАБАВЪ</div></footer>
 </body></html>
