@@ -92,6 +92,11 @@ test("HTML loads local dependencies before the extracted game modules", () => {
         previous = position;
     }
     assert.ok(!/<script>/.test(html), "game code must stay outside the HTML document");
+    assert.match(html, /class="site-header"/);
+    assert.match(html, /class="site-footer"/);
+    assert.match(html, /--paper:\\s*#e9e7dc/);
+    assert.match(html, /@media \\(max-width: 600px\\)/);
+    assert.match(html, /role="dialog"/);
 });
 
 test("all referenced local runtime assets exist", () => {
