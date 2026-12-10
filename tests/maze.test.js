@@ -102,7 +102,7 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(html, /Странствіе межъ книжныхъ стеллажей/);
     assert.match(html, /обрѣтите выходъ/);
     assert.match(html, /Удерживайте, дабы узрѣть правила/);
-    assert.doesNotMatch(html, />Level \\d+</);
+    assert.doesNotMatch(html, /Level/);
     const game = fs.readFileSync(path.join(root, "game.js"), "utf8");
     assert.match(game, /Ступень /);
     assert.doesNotMatch(game, /Level /);
