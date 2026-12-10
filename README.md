@@ -1,15 +1,16 @@
 # Astray — Library Corridors
 
-A WebGL maze game built with Three.js and Box2dWeb. This branch gives the maze a library interior: low, four-sided bookcases form the corridor walls, books use a restrained range of spine colors, the floor has a warmer tone, and the camera follows the ball from an angled view to make the shelving visible.
+A browser-based WebGL maze game built on the original bundled Three.js and Box2D libraries. Procedural, four-sided bookcases form the corridor walls while the original physics and controls remain in place.
 
-## Launching
+## Run locally
 
-1. Clone or download the repository.
-2. Navigate to the repository directory.
-3. Start a local HTTP server, for example: `python3 -m http.server 8000`.
-4. Open `http://localhost:8000` in a WebGL-capable browser.
+Serve the repository directory over HTTP (required for reliable local texture loading):
 
-The game uses local assets and does not require a remote runtime service. Run it through HTTP rather than opening `index.html` directly, so browser texture loading works consistently.
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000 in a WebGL-capable browser. The game has no build step and no remote runtime dependency.
 
 ## Controls
 
@@ -17,11 +18,22 @@ The game uses local assets and does not require a remote runtime service. Run it
 - H / J / K / L — alternative movement controls.
 - Hold I — show instructions.
 
-## Library-corridor implementation
+## Project structure
 
-- Replaces solid brick-looking maze blocks with procedural bookshelf geometry.
-- Keeps the existing maze generation and Box2D collision layout intact.
-- Uses locally relative texture paths so the game can be hosted from a subdirectory.
-- Uses an angled follow camera to expose the bookshelf faces.
+- `index.html` — page markup and stylesheet.
+- `game.js` — game lifecycle, rendering, physics integration, camera and input.
+- `library-shelves.js` — procedural bookshelf geometry.
+- `maze.js` — iterative maze generation with an injectable random source.
+- Bundled legacy files — Three.js, Box2D, jQuery and KeyboardJS.
 
-This is a visual pass, not a modernization of the legacy Three.js or Box2dWeb dependencies.
+The legacy rendering and physics libraries are intentionally retained. Replacing them requires a separate compatibility pass.
+
+## Tests
+
+Requires Node.js 20 or newer. No third-party test packages are required.
+
+```sh
+npm test
+```
+
+Tests cover maze structure, connectivity, deterministic generation, input validation, browser script ordering and local asset presence. They do not replace a real WebGL browser smoke test.

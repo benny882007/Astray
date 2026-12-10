@@ -1,0 +1,102 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.join(__dirname, "..");
+const { generateSquareMaze } = require("../maze.js");
+
+function seededRandom(seed) {
+    let state = seed >>> 0;
+    return function () {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 0x100000000;
+    };
+}
+
+function passageCount(field) {
+    return field.reduce((total, column) =>
+        total + column.filter(cell => cell === false).length, 0);
+}
+
+function reachablePassages(field) {
+    const queue = [[1, 1]];
+    const visited = new Set(["1,1"]);
+    for (let cursor = 0; cursor < queue.length; cursor += 1) {
+        const [x, y] = queue[cursor];
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = x + dx;
+            const ny = y + dy;
+            const key = nx + "," + ny;
+            if (nx >= 0 && ny >= 0 && nx < field.dimension && ny < field.dimension &&
+                field[nx][ny] === false && !visited.has(key)) {
+                visited.add(key);
+                queue.push([nx, ny]);
+            }
+        }
+    }
+    return visited.size;
+}
+
+test("creates a square maze with the requested dimension", () => {
+    const maze = generateSquareMaze(11, seededRandom(42));
+    assert.equal(maze.length, 11);
+    assert.equal(maze.dimension, 11);
+    assert.ok(maze.every(column => column.length === 11));
+});
+
+test("keeps the outer boundary closed", () => {
+    const maze = generateSquareMaze(15, seededRandom(7));
+    for (let i = 0; i < maze.dimension; i += 1) {
+        assert.equal(maze[0][i], true);
+        assert.equal(maze[maze.dimension - 1][i], true);
+        assert.equal(maze[i][0], true);
+        assert.equal(maze[i][maze.dimension - 1], true);
+    }
+});
+
+test("all carved passages are connected", () => {
+    const maze = generateSquareMaze(21, seededRandom(123));
+    assert.equal(reachablePassages(maze), passageCount(maze));
+});
+
+test("same random seed produces the same maze", () => {
+    assert.deepEqual(generateSquareMaze(17, seededRandom(99)),
+        generateSquareMaze(17, seededRandom(99)));
+});
+
+test("rejects invalid maze dimensions", () => {
+    for (const dimension of [0, 4, 6, 10, 3.5, "11", NaN]) {
+        assert.throws(() => generateSquareMaze(dimension), RangeError);
+    }
+});
+
+test("rejects invalid random source values", () => {
+    for (const value of [1, -0.1, NaN, Infinity]) {
+        assert.throws(() => generateSquareMaze(11, () => value), RangeError);
+    }
+    assert.throws(() => generateSquareMaze(11, null), /Random source/);
+});
+
+test("HTML loads local dependencies before the extracted game modules", () => {
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const scripts = ["Box2dWeb.min.js", "Three.js", "keyboard.js", "jquery.js",
+        "maze.js", "library-shelves.js", "game.js"];
+    let previous = -1;
+    for (const script of scripts) {
+        const position = html.indexOf('src="' + script + '"') >= 0
+            ? html.indexOf('src="' + script + '"')
+            : html.indexOf("src='" + script + "'");
+        assert.ok(position > previous, script + " must load in dependency order");
+        previous = position;
+    }
+    assert.ok(!/<script>/.test(html), "game code must stay outside the HTML document");
+});
+
+test("all referenced local runtime assets exist", () => {
+    for (const asset of ["Box2dWeb.min.js", "Three.js", "keyboard.js", "jquery.js",
+        "maze.js", "library-shelves.js", "game.js", "ball.png", "concrete.png"]) {
+        assert.ok(fs.existsSync(path.join(root, asset)), asset + " must exist");
+    }
+});

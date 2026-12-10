@@ -1,0 +1,8 @@
+{
+  "name": "astray-library-corridors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Legacy browser maze game with procedural library corridors",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
