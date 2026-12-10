@@ -104,10 +104,9 @@ function generate_maze_mesh(field) {
                 }
             }
 
-            // A restrained cornice and plinth visually join the shelves.
-            addBox(woodGeometry, i, j, 1.27, 0.88, 0.88, 0.075);
-            addBox(woodGeometry, i, j, 0.055, 0.88, 0.88, 0.07);
-            addBox(brassGeometry, i, j, 1.315, 0.78, 0.78, 0.012);
+            // Cornice and plinth follow exposed corridor-facing sides.
+            // Full cell-sized caps made the wall tops read as stacked voxels;
+            // these joined rails preserve the architectural outline instead.
 
             for (var side = 0; side < 4; side++) {
                 var horizontal = side < 2;
@@ -126,6 +125,20 @@ function generate_maze_mesh(field) {
                     neighborX >= field.dimension || neighborY >= field.dimension ||
                     field[neighborX][neighborY] !== false) {
                     continue;
+                }
+
+                // Full-length rails meet across straight wall runs, forming
+                // continuous cornice and plinth lines after material merging.
+                if (horizontal) {
+                    addBox(woodGeometry, i, faceY, 1.27, 1.0, 0.12, 0.075);
+                    addBox(woodGeometry, i, faceY, 0.055, 1.0, 0.12, 0.07);
+                    addBox(brassGeometry, i, faceY + sign * 0.055,
+                        1.315, 0.9, 0.018, 0.012);
+                } else {
+                    addBox(woodGeometry, faceX, j, 1.27, 0.12, 1.0, 0.075);
+                    addBox(woodGeometry, faceX, j, 0.055, 0.12, 1.0, 0.07);
+                    addBox(brassGeometry, faceX + sign * 0.055, j,
+                        1.315, 0.018, 0.9, 0.012);
                 }
 
                 // Deep green inset panels echo the library's upholstered wall bays.
