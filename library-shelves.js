@@ -1,76 +1,134 @@
 function generate_maze_mesh(field) {
-    // Build low, walkable bookcases instead of solid brick blocks.
-    // The four-sided shelves keep the maze readable from every corridor.
+    // Traditional library fittings: walnut frames, shaped rails and leather-bound volumes.
+    // Geometry is merged by material to remain compatible with the bundled Three.js r49.
     var woodGeometry = new THREE.Geometry();
     var shelfGeometry = new THREE.Geometry();
+    var brassGeometry = new THREE.Geometry();
     var bookGeometries = [];
-    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x68452d, shininess: 18});
-    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x98683f, shininess: 22});
+    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x493326, shininess: 28});
+    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x765034, shininess: 34});
+    var brassMaterial = new THREE.MeshPhongMaterial({color: 0xb18a4d, shininess: 72});
     var bookMaterials = [
-        new THREE.MeshPhongMaterial({color: 0x7d2630}),
-        new THREE.MeshPhongMaterial({color: 0x244b45}),
-        new THREE.MeshPhongMaterial({color: 0x263c63}),
-        new THREE.MeshPhongMaterial({color: 0xb18a43}),
-        new THREE.MeshPhongMaterial({color: 0x563d65}),
-        new THREE.MeshPhongMaterial({color: 0x9b5735})
+        new THREE.MeshPhongMaterial({color: 0x672b32, shininess: 24}),
+        new THREE.MeshPhongMaterial({color: 0x25463d, shininess: 22}),
+        new THREE.MeshPhongMaterial({color: 0x293b55, shininess: 25}),
+        new THREE.MeshPhongMaterial({color: 0x92703b, shininess: 26}),
+        new THREE.MeshPhongMaterial({color: 0x51405a, shininess: 24}),
+        new THREE.MeshPhongMaterial({color: 0x824b32, shininess: 24})
     ];
     for (var b = 0; b < bookMaterials.length; b++) {
         bookGeometries[b] = new THREE.Geometry();
     }
 
-    function addBox(target, x, y, z, width, depth, height) {
-        var geometry = new THREE.CubeGeometry(width, depth, height);
-        var box = new THREE.Mesh(geometry);
-        box.position.set(x, y, z);
-        THREE.GeometryUtils.merge(target, box);
+    function mergeMesh(target, geometry, x, y, z, rx, ry, rz) {
+        var part = new THREE.Mesh(geometry);
+        part.position.set(x, y, z);
+        part.rotation.set(rx || 0, ry || 0, rz || 0);
+        part.updateMatrix();
+        THREE.GeometryUtils.merge(target, part);
+    }
+
+    function addBox(target, x, y, z, width, depth, height, rotation) {
+        mergeMesh(target, new THREE.CubeGeometry(width, depth, height),
+            x, y, z, 0, 0, rotation || 0);
+    }
+
+    function addRoundRail(target, x, y, z, length, radius, alongX) {
+        var geometry = new THREE.CylinderGeometry(radius, radius, length, 8, 1);
+        mergeMesh(target, geometry, x, y, z, 0, 0,
+            alongX ? Math.PI / 2 : 0);
+    }
+
+    function addPost(x, y) {
+        var post = new THREE.CylinderGeometry(0.052, 0.065, 1.28, 10, 1);
+        mergeMesh(woodGeometry, post, x, y, 0.64, Math.PI / 2, 0, 0);
+        // Brass collars break up the tall, plain vertical silhouette.
+        for (var band = 0; band < 3; band++) {
+            var collar = new THREE.CylinderGeometry(0.069, 0.069, 0.025, 10, 1);
+            mergeMesh(brassGeometry, collar, x, y, 0.22 + band * 0.43,
+                Math.PI / 2, 0, 0);
+        }
     }
 
     for (var i = 0; i < field.dimension; i++) {
         for (var j = 0; j < field.dimension; j++) {
             if (!field[i][j]) continue;
 
-            // Corner uprights and four rows of shelving.
-            addBox(woodGeometry, i - 0.43, j - 0.43, 0.62, 0.08, 0.08, 1.24);
-            addBox(woodGeometry, i + 0.43, j - 0.43, 0.62, 0.08, 0.08, 1.24);
-            addBox(woodGeometry, i - 0.43, j + 0.43, 0.62, 0.08, 0.08, 1.24);
-            addBox(woodGeometry, i + 0.43, j + 0.43, 0.62, 0.08, 0.08, 1.24);
+            // Turned corner columns instead of square voxel-like uprights.
+            addPost(i - 0.43, j - 0.43);
+            addPost(i + 0.43, j - 0.43);
+            addPost(i - 0.43, j + 0.43);
+            addPost(i + 0.43, j + 0.43);
+
+            // A restrained cornice and plinth visually join the shelves.
+            addBox(woodGeometry, i, j, 1.27, 0.88, 0.88, 0.075);
+            addBox(woodGeometry, i, j, 0.055, 0.88, 0.88, 0.07);
+            addBox(brassGeometry, i, j, 1.315, 0.78, 0.78, 0.012);
 
             for (var side = 0; side < 4; side++) {
                 var horizontal = side < 2;
                 var sign = side % 2 === 0 ? -1 : 1;
                 var faceX = horizontal ? i : i + sign * 0.47;
                 var faceY = horizontal ? j + sign * 0.47 : j;
-                var shelfWidth = 0.82;
-                var shelfDepth = 0.16;
+                var backX = horizontal ? i : i + sign * 0.35;
+                var backY = horizontal ? j + sign * 0.35 : j;
 
-                // Back panel and shelf boards.
+                // Recessed walnut back panel, framed by narrow mouldings.
                 if (horizontal) {
-                    addBox(woodGeometry, i, j + sign * 0.35, 0.68, 0.82, 0.035, 0.82);
+                    addBox(woodGeometry, backX, backY, 0.69, 0.76, 0.035, 0.78);
                 } else {
-                    addBox(woodGeometry, i + sign * 0.35, j, 0.68, 0.035, 0.82, 0.82);
+                    addBox(woodGeometry, backX, backY, 0.69, 0.035, 0.76, 0.78);
                 }
+
                 for (var level = 0; level < 3; level++) {
                     var shelfZ = 0.24 + level * 0.43;
                     if (horizontal) {
-                        addBox(shelfGeometry, faceX, faceY, shelfZ, shelfWidth, shelfDepth, 0.055);
+                        addBox(shelfGeometry, faceX, faceY, shelfZ, 0.82, 0.15, 0.055);
                     } else {
-                        addBox(shelfGeometry, faceX, faceY, shelfZ, shelfDepth, shelfWidth, 0.055);
+                        addBox(shelfGeometry, faceX, faceY, shelfZ, 0.15, 0.82, 0.055);
+                    }
+                    // Rounded front edge catches the light like polished wood.
+                    addRoundRail(shelfGeometry,
+                        horizontal ? faceX : faceX,
+                        horizontal ? faceY : faceY,
+                        shelfZ + 0.012, 0.82, 0.035, horizontal);
+                    // Fine brass line beneath each shelf.
+                    if (horizontal) {
+                        addBox(brassGeometry, faceX, faceY - sign * 0.065,
+                            shelfZ - 0.035, 0.72, 0.009, 0.012);
+                    } else {
+                        addBox(brassGeometry, faceX - sign * 0.065, faceY,
+                            shelfZ - 0.035, 0.009, 0.72, 0.012);
                     }
                 }
 
-                // Short book spines, with varied heights and muted library colors.
+                // Leather-bound books: varied heights, slight lean and gilt bands.
                 for (var book = 0; book < 6; book++) {
                     var colorIndex = (i * 7 + j * 11 + side * 3 + book) % bookMaterials.length;
-                    var bookHeight = 0.25 + ((i + j + book) % 3) * 0.045;
-                    var offset = -0.32 + book * 0.13;
+                    var bookHeight = 0.25 + ((i + j * 2 + book) % 4) * 0.035;
+                    var offset = -0.31 + book * 0.125;
+                    var lean = ((book % 3) - 1) * 0.035;
                     var bx = horizontal ? i + offset : faceX;
                     var by = horizontal ? faceY : j + offset;
-                    var bw = horizontal ? 0.095 : 0.13;
-                    var bd = horizontal ? 0.13 : 0.095;
+                    var bw = horizontal ? 0.088 : 0.12;
+                    var bd = horizontal ? 0.12 : 0.088;
+
                     for (var row = 0; row < 2; row++) {
+                        var baseZ = 0.27 + row * 0.43;
+                        var centerZ = baseZ + bookHeight / 2;
                         addBox(bookGeometries[colorIndex], bx, by,
-                            0.39 + row * 0.43 + bookHeight / 2,
-                            bw, bd, bookHeight);
+                            centerZ, bw, bd, bookHeight, lean);
+
+                        // Two narrow gilt rules on each visible spine.
+                        var bandX = bx + (horizontal ? 0 : (sign * 0.052));
+                        var bandY = by + (horizontal ? (sign * 0.052) : 0);
+                        var bandWidth = horizontal ? 0.012 : 0.006;
+                        var bandDepth = horizontal ? 0.006 : 0.012;
+                        for (var gilt = 0; gilt < 2; gilt++) {
+                            addBox(brassGeometry, bandX, bandY,
+                                baseZ + 0.045 + gilt * 0.035,
+                                bandWidth, bandDepth, 0.009, lean);
+                        }
                     }
                 }
             }
@@ -80,6 +138,7 @@ function generate_maze_mesh(field) {
     var mesh = new THREE.Object3D();
     mesh.add(new THREE.Mesh(woodGeometry, woodMaterial));
     mesh.add(new THREE.Mesh(shelfGeometry, shelfMaterial));
+    mesh.add(new THREE.Mesh(brassGeometry, brassMaterial));
     for (var c = 0; c < bookGeometries.length; c++) {
         mesh.add(new THREE.Mesh(bookGeometries[c], bookMaterials[c]));
     }
