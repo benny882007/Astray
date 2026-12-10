@@ -76,7 +76,7 @@ test("rejects invalid random source values", () => {
     for (const value of [1, -0.1, NaN, Infinity]) {
         assert.throws(() => generateSquareMaze(11, () => value), RangeError);
     }
-    assert.throws(() => generateSquareMaze(11, null), /Random source/);
+    assert.throws(() => generateSquareMaze(11, {}), /Random source/);
 });
 
 test("HTML loads local dependencies before the extracted game modules", () => {
