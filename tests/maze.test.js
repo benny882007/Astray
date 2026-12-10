@@ -106,6 +106,12 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     const game = fs.readFileSync(path.join(root, "game.js"), "utf8");
     assert.match(game, /Ступень /);
     assert.doesNotMatch(game, /Level /);
+    const shelves = fs.readFileSync(path.join(root, "library-shelves.js"), "utf8");
+    assert.match(shelves, /CylinderGeometry/);
+    assert.match(shelves, /brassMaterial/);
+    assert.match(shelves, /Leather-bound books/);
+    assert.match(shelves, /Turned corner columns/);
+
 
 
 });
