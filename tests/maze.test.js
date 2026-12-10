@@ -115,6 +115,7 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(game, /ballMesh\.position\.y - cameraDirectionY \* 2\.8/);
     assert.match(game, /camera\.lookAt\(\s*ballMesh\.position\.x,\s*ballMesh\.position\.y,\s*ballMesh\.position\.z\s*\)/);
     assert.match(game, /new THREE\.PerspectiveCamera\(60, aspect, 0\.1, 1000\)/);
+    assert.match(game, /camera\.up\.set\(0, 0, 1\)/);
     assert.match(game, /0\.72 - light\.intensity/);
     assert.doesNotMatch(game, /light\.intensity \+= 0\.1 \* \(1\.0 - light\.intensity\)/);
     assert.doesNotMatch(game, /camera\.position\.set\([^;]*7\.5/);
