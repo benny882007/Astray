@@ -70,9 +70,11 @@ var camera         = undefined,
                 // Create the scene object.
                 scene = new THREE.Scene();
 
-                // Keep the original single-point lighting.
-                light = new THREE.PointLight(0xffffff, 1);
-                light.position.set(1, 1, 1.3);
+                // Warm ambient fill keeps dark wood readable between local highlights.
+                var ambientLight = new THREE.AmbientLight(0x887968);
+                scene.add(ambientLight);
+                light = new THREE.PointLight(0xffd6a0, 1.25);
+                light.position.set(1, 1, 1.8);
                 scene.add(light);
                 
                 // Add the ball.
@@ -85,8 +87,8 @@ var camera         = undefined,
                 // Add the camera.
                 var aspect = window.innerWidth/window.innerHeight;
                 camera = new THREE.PerspectiveCamera(60, aspect, 1, 1000);
-                // Elevated oblique view: show the corridors without hiding the shelves.
-                camera.position.set(-0.8, -1.4, 7.5);
+                // Lower oblique view: reveal shelf fronts, columns and arch profiles.
+                camera.position.set(-1.1, -1.8, 4.8);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -146,11 +148,11 @@ var camera         = undefined,
                 // Update camera and light positions.
                 camera.position.x += (ballMesh.position.x - 1.8 - camera.position.x) * 0.1;
                 camera.position.y += (ballMesh.position.y - 2.4 - camera.position.y) * 0.1;
-                camera.position.z += (7.5 - camera.position.z) * 0.1;
+                camera.position.z += (4.8 - camera.position.z) * 0.1;
                 camera.lookAt(ballMesh.position);
                 light.position.x = camera.position.x;
                 light.position.y = camera.position.y;
-                light.position.z = camera.position.z - 3.7;
+                light.position.z = camera.position.z - 2.5;
             }
 
 
@@ -163,9 +165,9 @@ var camera         = undefined,
                         maze[mazeDimension-1][mazeDimension-2] = false;
                         createPhysicsWorld();
                         createRenderWorld();
-                        camera.position.set(0.2, -0.4, 7.5);
+                        camera.position.set(-0.8, -1.2, 4.8);
                         camera.lookAt(ballMesh.position);
-                        light.position.set(1, 1, 1.3);
+                        light.position.set(1, 1, 1.8);
                         light.intensity = 0;
                         var level = Math.floor((mazeDimension-1)/2 - 4);
                         $('#level').html('Ступень ' + level);
