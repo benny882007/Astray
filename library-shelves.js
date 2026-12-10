@@ -89,15 +89,15 @@ function generate_maze_mesh(field) {
                     }
                     // Rounded front edge catches the light like polished wood.
                     addRoundRail(shelfGeometry,
-                        horizontal ? faceX : faceX,
-                        horizontal ? faceY : faceY,
+                        horizontal ? faceX : faceX + sign * 0.055,
+                        horizontal ? faceY + sign * 0.055 : faceY,
                         shelfZ + 0.012, 0.82, 0.035, horizontal);
                     // Fine brass line beneath each shelf.
                     if (horizontal) {
-                        addBox(brassGeometry, faceX, faceY - sign * 0.065,
+                        addBox(brassGeometry, faceX, faceY + sign * 0.065,
                             shelfZ - 0.035, 0.72, 0.009, 0.012);
                     } else {
-                        addBox(brassGeometry, faceX - sign * 0.065, faceY,
+                        addBox(brassGeometry, faceX + sign * 0.065, faceY,
                             shelfZ - 0.035, 0.009, 0.72, 0.012);
                     }
                 }
