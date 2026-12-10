@@ -11,6 +11,8 @@ var camera         = undefined,
                 ballMesh       = undefined,
                 ballRadius     = 0.25,
                 keyAxis        = [0, 0],
+                cameraDirectionX = 0,
+                cameraDirectionY = 1,
                 ironTexture    = THREE.ImageUtils.loadTexture('ball.png'),
                 planeTexture   = THREE.ImageUtils.loadTexture('concrete.png'),
                 gameState      = undefined,
@@ -86,9 +88,9 @@ var camera         = undefined,
 
                 // Add the camera.
                 var aspect = window.innerWidth/window.innerHeight;
-                camera = new THREE.PerspectiveCamera(60, aspect, 1, 1000);
-                // Lower oblique view: reveal shelf fronts, columns and arch profiles.
-                camera.position.set(-2.2, -3.2, 2.55);
+                camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
+                // Low trailing view keeps the ball visible while showing the corridor ahead.
+                camera.position.set(1, -1.15, 1.05);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -145,14 +147,31 @@ var camera         = undefined,
                 ballMesh.matrix = tempMat;
                 ballMesh.rotation.getRotationFromMatrix(ballMesh.matrix);
                 
-                // Update camera and light positions.
-                camera.position.x += (ballMesh.position.x - 1.8 - camera.position.x) * 0.1;
-                camera.position.y += (ballMesh.position.y - 2.4 - camera.position.y) * 0.1;
-                camera.position.z += (2.55 - camera.position.z) * 0.1;
-                camera.lookAt(ballMesh.position);
-                light.position.x = camera.position.x;
-                light.position.y = camera.position.y;
-                light.position.z = camera.position.z - 1.9;
+                // Keep the camera behind the ball's actual travel direction.
+                // Retain the last heading while stopped so the view does not spin.
+                var velocity = wBall.GetLinearVelocity();
+                var speedSquared = velocity.x * velocity.x + velocity.y * velocity.y;
+                if (speedSquared > 0.0004) {
+                    var inverseSpeed = 1 / Math.sqrt(speedSquared);
+                    cameraDirectionX = velocity.x * inverseSpeed;
+                    cameraDirectionY = velocity.y * inverseSpeed;
+                }
+
+                var cameraX = ballMesh.position.x - cameraDirectionX * 2.15;
+                var cameraY = ballMesh.position.y - cameraDirectionY * 2.15;
+                camera.position.x += (cameraX - camera.position.x) * 0.14;
+                camera.position.y += (cameraY - camera.position.y) * 0.14;
+                camera.position.z += (1.05 - camera.position.z) * 0.12;
+
+                // Look slightly ahead, placing the rolling ball clearly in the foreground.
+                camera.lookAt(
+                    ballMesh.position.x + cameraDirectionX * 0.75,
+                    ballMesh.position.y + cameraDirectionY * 0.75,
+                    0.32
+                );
+                light.position.x = ballMesh.position.x;
+                light.position.y = ballMesh.position.y;
+                light.position.z = 1.15;
             }
 
 
@@ -165,8 +184,10 @@ var camera         = undefined,
                         maze[mazeDimension-1][mazeDimension-2] = false;
                         createPhysicsWorld();
                         createRenderWorld();
-                        camera.position.set(-1.8, -2.5, 2.55);
-                        camera.lookAt(ballMesh.position);
+                        cameraDirectionX = 0;
+                        cameraDirectionY = 1;
+                        camera.position.set(1, -1.15, 1.05);
+                        camera.lookAt(1, 1.75, 0.32);
                         light.position.set(1, 1, 1.8);
                         light.intensity = 0;
                         var level = Math.floor((mazeDimension-1)/2 - 4);
