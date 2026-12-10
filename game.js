@@ -89,6 +89,8 @@ var camera         = undefined,
                 // Add the camera.
                 var aspect = window.innerWidth/window.innerHeight;
                 camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
+                // The maze and ball move in the XY plane; Z is the vertical axis.
+                camera.up.set(0, 0, 1);
                 // Low trailing view keeps the ball visible while showing the corridor ahead.
                 camera.position.set(1, -2.8, 3.4);
                 camera.lookAt(ballMesh.position);
