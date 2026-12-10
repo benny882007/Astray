@@ -8,9 +8,9 @@ function generate_maze_mesh(field) {
     var bookGeometries = [];
     var primitiveGeometryCache = {};
     var mergeHelper = new THREE.Mesh(new THREE.Geometry());
-    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x3b1f19, shininess: 34});
-    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x70412b, shininess: 42});
-    var brassMaterial = new THREE.MeshPhongMaterial({color: 0xb78d4b, shininess: 78});
+    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x3b1f19, specular: 0x21130f, shininess: 12});
+    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x583322, specular: 0x2a1b13, shininess: 14});
+    var brassMaterial = new THREE.MeshPhongMaterial({color: 0x98713a, specular: 0x4b351b, shininess: 28});
     var panelMaterial = new THREE.MeshPhongMaterial({color: 0x1d3028, shininess: 18});
     var bookMaterials = [
         new THREE.MeshPhongMaterial({color: 0x672b32, shininess: 24}),
