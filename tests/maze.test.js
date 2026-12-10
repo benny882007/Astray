@@ -116,6 +116,11 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(shelves, /function cachedGeometry/);
     assert.match(shelves, /mergeHelper\.geometry = geometry/);
     assert.match(shelves, /function addCylinder/);
+    assert.match(shelves, /function addArch/);
+    assert.match(shelves, /TorusGeometry/);
+    assert.match(shelves, /panelGeometry/);
+    assert.match(shelves, /panelMaterial/);
+    assert.match(shelves, /Deep green inset panels/);
     assert.match(shelves, /horizontal \? faceY \+ sign \* 0\.055 : faceY/);
     assert.match(shelves, /horizontal \? faceX : faceX \+ sign \* 0\.055/);
     assert.match(shelves, /faceY \+ sign \* 0\.065/);
