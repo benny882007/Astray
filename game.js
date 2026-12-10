@@ -89,8 +89,8 @@ var camera         = undefined,
                 camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
                 // The maze and ball move in the XY plane; Z is the vertical axis.
                 camera.up.set(0, 0, 1);
-                // Preserve the original elevated, fixed-angle tracking view.
-                camera.position.set(-0.8, -1.4, 7.5);
+                // Keep the fixed tracking angle high enough to clear nearby shelf tops.
+                camera.position.set(-0.8, -1.4, 10.5);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -150,7 +150,7 @@ var camera         = undefined,
                 // Restore the original smooth positional follow and fixed viewing angle.
                 camera.position.x += (ballMesh.position.x - 1.8 - camera.position.x) * 0.1;
                 camera.position.y += (ballMesh.position.y - 2.4 - camera.position.y) * 0.1;
-                camera.position.z += (7.5 - camera.position.z) * 0.1;
+                camera.position.z += (10.5 - camera.position.z) * 0.1;
                 camera.lookAt(ballMesh.position);
                 light.position.x = ballMesh.position.x;
                 light.position.y = ballMesh.position.y;
@@ -167,7 +167,7 @@ var camera         = undefined,
                         maze[mazeDimension-1][mazeDimension-2] = false;
                         createPhysicsWorld();
                         createRenderWorld();
-                        camera.position.set(0.2, -0.4, 7.5);
+                        camera.position.set(0.2, -0.4, 10.5);
                         camera.lookAt(ballMesh.position);
                         light.position.set(1, 1, 2.0);
                         light.intensity = 0;
