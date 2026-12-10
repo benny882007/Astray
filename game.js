@@ -71,10 +71,10 @@ var camera         = undefined,
                 scene = new THREE.Scene();
 
                 // Warm ambient fill keeps dark wood readable between local highlights.
-                var ambientLight = new THREE.AmbientLight(0x887968);
+                var ambientLight = new THREE.AmbientLight(0x40372f);
                 scene.add(ambientLight);
-                light = new THREE.PointLight(0xffd6a0, 1.25);
-                light.position.set(1, 1, 1.8);
+                light = new THREE.PointLight(0xffd0a0, 0.72);
+                light.position.set(1, 1, 1.4);
                 scene.add(light);
                 
                 // Add the ball.
@@ -88,7 +88,7 @@ var camera         = undefined,
                 var aspect = window.innerWidth/window.innerHeight;
                 camera = new THREE.PerspectiveCamera(60, aspect, 1, 1000);
                 // Lower oblique view: reveal shelf fronts, columns and arch profiles.
-                camera.position.set(-1.1, -1.8, 4.8);
+                camera.position.set(-2.2, -3.2, 3.6);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -148,11 +148,11 @@ var camera         = undefined,
                 // Update camera and light positions.
                 camera.position.x += (ballMesh.position.x - 1.8 - camera.position.x) * 0.1;
                 camera.position.y += (ballMesh.position.y - 2.4 - camera.position.y) * 0.1;
-                camera.position.z += (4.8 - camera.position.z) * 0.1;
+                camera.position.z += (3.6 - camera.position.z) * 0.1;
                 camera.lookAt(ballMesh.position);
                 light.position.x = camera.position.x;
                 light.position.y = camera.position.y;
-                light.position.z = camera.position.z - 2.5;
+                light.position.z = camera.position.z - 1.9;
             }
 
 
@@ -165,7 +165,7 @@ var camera         = undefined,
                         maze[mazeDimension-1][mazeDimension-2] = false;
                         createPhysicsWorld();
                         createRenderWorld();
-                        camera.position.set(-0.8, -1.2, 4.8);
+                        camera.position.set(-1.8, -2.5, 3.6);
                         camera.lookAt(ballMesh.position);
                         light.position.set(1, 1, 1.8);
                         light.intensity = 0;
