@@ -138,6 +138,8 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(shelves, /field\[neighborX\]\[neighborY\] !== false/);
     assert.match(shelves, /facing a real corridor/);
     assert.match(shelves, /TorusGeometry/);
+    assert.match(shelves, /1\.315, !horizontal, 0\.295, 0\.026/);
+    assert.match(shelves, /1\.315, !horizontal, 0\.265, 0\.007/);
     assert.match(shelves, /panelGeometry/);
     assert.match(shelves, /panelMaterial/);
     assert.match(shelves, /Deep green inset panels/);
