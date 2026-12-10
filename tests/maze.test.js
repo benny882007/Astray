@@ -124,6 +124,8 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(shelves, /brassMaterial/);
     assert.match(shelves, /Leather-bound books/);
     assert.match(shelves, /Turned corner columns/);
+    assert.match(shelves, /xOpens && yOpens/);
+    assert.match(shelves, /genuine exposed wall corners/);
     assert.match(shelves, /primitiveGeometryCache/);
     assert.match(shelves, /function cachedGeometry/);
     assert.match(shelves, /mergeHelper\.geometry = geometry/);
