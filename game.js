@@ -168,7 +168,7 @@ var camera         = undefined,
                         light.position.set(1, 1, 1.3);
                         light.intensity = 0;
                         var level = Math.floor((mazeDimension-1)/2 - 4);
-                        $('#level').html('Level ' + level);
+                        $('#level').html('Ступень ' + level);
                         gameState = 'fade in';
                         break;
                         
