@@ -11,8 +11,6 @@ var camera         = undefined,
                 ballMesh       = undefined,
                 ballRadius     = 0.25,
                 keyAxis        = [0, 0],
-                cameraDirectionX = 0,
-                cameraDirectionY = 1,
                 ironTexture    = THREE.ImageUtils.loadTexture('ball.png'),
                 planeTexture   = THREE.ImageUtils.loadTexture('concrete.png'),
                 gameState      = undefined,
@@ -91,8 +89,8 @@ var camera         = undefined,
                 camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
                 // The maze and ball move in the XY plane; Z is the vertical axis.
                 camera.up.set(0, 0, 1);
-                // Low trailing view keeps the ball visible while showing the corridor ahead.
-                camera.position.set(1, -2.8, 3.4);
+                // Preserve the original elevated, fixed-angle tracking view.
+                camera.position.set(-0.8, -1.4, 7.5);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -149,38 +147,11 @@ var camera         = undefined,
                 ballMesh.matrix = tempMat;
                 ballMesh.rotation.getRotationFromMatrix(ballMesh.matrix);
                 
-                // Keep the camera behind the ball's actual travel direction.
-                // Retain the last heading while stopped so the view does not spin.
-                var velocity = wBall.GetLinearVelocity();
-                var speedSquared = velocity.x * velocity.x + velocity.y * velocity.y;
-                if (speedSquared > 0.0004) {
-                    var inverseSpeed = 1 / Math.sqrt(speedSquared);
-                    var targetDirectionX = velocity.x * inverseSpeed;
-                    var targetDirectionY = velocity.y * inverseSpeed;
-                    cameraDirectionX += (targetDirectionX - cameraDirectionX) * 0.18;
-                    cameraDirectionY += (targetDirectionY - cameraDirectionY) * 0.18;
-                    var directionLength = Math.sqrt(
-                        cameraDirectionX * cameraDirectionX +
-                        cameraDirectionY * cameraDirectionY
-                    );
-                    if (directionLength > 0.0001) {
-                        cameraDirectionX /= directionLength;
-                        cameraDirectionY /= directionLength;
-                    }
-                }
-
-                // Rebuild the camera position from the ball every frame.
-                // This prevents positional lag from separating the camera from its target.
-                camera.position.set(
-                    ballMesh.position.x - cameraDirectionX * 2.8,
-                    ballMesh.position.y - cameraDirectionY * 2.8,
-                    3.4
-                );
-                camera.lookAt(
-                    ballMesh.position.x,
-                    ballMesh.position.y,
-                    ballMesh.position.z
-                );
+                // Restore the original smooth positional follow and fixed viewing angle.
+                camera.position.x += (ballMesh.position.x - 1.8 - camera.position.x) * 0.1;
+                camera.position.y += (ballMesh.position.y - 2.4 - camera.position.y) * 0.1;
+                camera.position.z += (7.5 - camera.position.z) * 0.1;
+                camera.lookAt(ballMesh.position);
                 light.position.x = ballMesh.position.x;
                 light.position.y = ballMesh.position.y;
                 light.position.z = 1.15;
@@ -196,9 +167,7 @@ var camera         = undefined,
                         maze[mazeDimension-1][mazeDimension-2] = false;
                         createPhysicsWorld();
                         createRenderWorld();
-                        cameraDirectionX = 0;
-                        cameraDirectionY = 1;
-                        camera.position.set(1, -2.8, 3.4);
+                        camera.position.set(0.2, -0.4, 7.5);
                         camera.lookAt(ballMesh.position);
                         light.position.set(1, 1, 2.0);
                         light.intensity = 0;
