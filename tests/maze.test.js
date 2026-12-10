@@ -106,10 +106,10 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.doesNotMatch(html, /Level/);
     const game = fs.readFileSync(path.join(root, "game.js"), "utf8");
     assert.match(game, /Ступень /);
-    assert.match(game, /new THREE\.AmbientLight\(0x887968\)/);
-    assert.match(game, /new THREE\.PointLight\(0xffd6a0, 1\.25\)/);
-    assert.match(game, /camera\.position\.set\(-1\.1, -1\.8, 4\.8\)/);
-    assert.match(game, /\(4\.8 - camera\.position\.z\)/);
+    assert.match(game, /new THREE\\.AmbientLight\\(0x40372f\\)/);
+    assert.match(game, /new THREE\\.PointLight\\(0xffd0a0, 0\\.72\\)/);
+    assert.match(game, /camera\\.position\\.set\\(-2\\.2, -3\\.2, 3\\.6\\)/);
+    assert.match(game, /\\(3\\.6 - camera\\.position\\.z\\)/);
     assert.doesNotMatch(game, /camera\.position\.set\([^;]*7\.5/);
     assert.doesNotMatch(game, /Level /);
     const shelves = fs.readFileSync(path.join(root, "library-shelves.js"), "utf8");
