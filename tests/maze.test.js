@@ -107,7 +107,7 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     const game = fs.readFileSync(path.join(root, "game.js"), "utf8");
     assert.match(game, /Ступень /);
     assert.match(game, /new THREE\.AmbientLight\(0x40372f\)/);
-    assert.match(game, /new THREE\\.PointLight\\(0xffd0a0, 0\\.72\\)/);
+    assert.match(game, /new THREE\.PointLight\(0xffd0a0, 0\.72\)/);
     assert.match(game, /camera\.position\.set\(-2\.2, -3\.2, 2\.55\)/);
     assert.match(game, /\(2\.55 - camera\.position\.z\)/);
     assert.match(game, /0\.78 - light\.intensity/);
