@@ -111,12 +111,12 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(game, /camera\.position\.set\(1, -2\.8, 3\.4\)/);
     assert.match(game, /cameraDirectionX = velocity\.x \* inverseSpeed/);
     assert.match(game, /cameraDirectionY = velocity\.y \* inverseSpeed/);
-    assert.match(game, /ballMesh\.position\.x - cameraDirectionX \* 2\.15/);
-    assert.match(game, /ballMesh\.position\.y - cameraDirectionY \* 2\.15/);
-    assert.match(game, /ballMesh\.position\.x \+ cameraDirectionX \* 0\.75/);
-    assert.match(game, /ballMesh\.position\.y \+ cameraDirectionY \* 0\.75/);
+    assert.match(game, /ballMesh\.position\.x - cameraDirectionX \* 2\.8/);
+    assert.match(game, /ballMesh\.position\.y - cameraDirectionY \* 2\.8/);
+    assert.match(game, /ballMesh\.position\.x \+ cameraDirectionX \* 0\.65/);
+    assert.match(game, /ballMesh\.position\.y \+ cameraDirectionY \* 0\.65/);
     assert.match(game, /new THREE\.PerspectiveCamera\(60, aspect, 0\.1, 1000\)/);
-    assert.match(game, /0\.78 - light\.intensity/);
+    assert.match(game, /1\.25 - light\.intensity/);
     assert.doesNotMatch(game, /light\.intensity \+= 0\.1 \* \(1\.0 - light\.intensity\)/);
     assert.doesNotMatch(game, /camera\.position\.set\([^;]*7\.5/);
     assert.doesNotMatch(game, /Level /);
