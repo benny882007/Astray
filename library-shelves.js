@@ -87,11 +87,22 @@ function generate_maze_mesh(field) {
         for (var j = 0; j < field.dimension; j++) {
             if (!field[i][j]) continue;
 
-            // Turned corner columns instead of square voxel-like uprights.
-            addPost(i - 0.43, j - 0.43);
-            addPost(i + 0.43, j - 0.43);
-            addPost(i - 0.43, j + 0.43);
-            addPost(i + 0.43, j + 0.43);
+            // Reserve turned columns for genuine exposed wall corners.
+            // Repeating four posts in every grid cell creates a picket/voxel
+            // silhouette along otherwise continuous library walls.
+            for (var cornerX = -1; cornerX <= 1; cornerX += 2) {
+                for (var cornerY = -1; cornerY <= 1; cornerY += 2) {
+                    var alongX = i + cornerX;
+                    var alongY = j + cornerY;
+                    var xOpens = alongX >= 0 && alongX < field.dimension &&
+                        field[alongX][j] === false;
+                    var yOpens = alongY >= 0 && alongY < field.dimension &&
+                        field[i][alongY] === false;
+                    if (xOpens && yOpens) {
+                        addPost(i + cornerX * 0.43, j + cornerY * 0.43);
+                    }
+                }
+            }
 
             // A restrained cornice and plinth visually join the shelves.
             addBox(woodGeometry, i, j, 1.27, 0.88, 0.88, 0.075);
