@@ -105,6 +105,17 @@ function generate_maze_mesh(field) {
                 var faceY = horizontal ? j + sign * 0.47 : j;
                 var backX = horizontal ? i : i + sign * 0.35;
                 var backY = horizontal ? j + sign * 0.35 : j;
+                var neighborX = horizontal ? i : i + sign;
+                var neighborY = horizontal ? j + sign : j;
+
+                // Build a decorated bay only on the side facing a real corridor.
+                // Hidden faces between adjacent wall cells remain plain, avoiding
+                // overlapping shelves and the repeated ring-like arch pattern.
+                if (neighborX < 0 || neighborY < 0 ||
+                    neighborX >= field.dimension || neighborY >= field.dimension ||
+                    field[neighborX][neighborY] !== false) {
+                    continue;
+                }
 
                 // Deep green inset panels echo the library's upholstered wall bays.
                 if (horizontal) {
