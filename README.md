@@ -1,39 +1,39 @@
-# Astray — Library Corridors
+# Астрайъ — Книжныя чертоги
 
-A browser-based WebGL maze game built on the original bundled Three.js and Box2D libraries. Procedural, four-sided bookcases form the corridor walls while the original physics and controls remain in place.
+Браузерная игра-лабиринтъ на WebGL. Процедурно создаваемыя книжныя стеллажи образуютъ коридоры; физика и управленіе основаны на первоначальныхъ библиотекахъ Three.js и Box2D.
 
-## Run locally
+## Какъ запустить
 
-Serve the repository directory over HTTP (required for reliable local texture loading):
+Для надёжной загрузки локальныхъ текстуръ запустите простой HTTP-серверъ въ папкѣ проекта:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 in a WebGL-capable browser. The game has no build step and no remote runtime dependency.
+Откройте http://localhost:8000 въ браузерѣ съ поддержкою WebGL. Сборка не требуется; стороннія сѣтевыя зависимости отсутствуютъ.
 
-## Controls
+## Управленіе
 
-- Arrow keys — move the ball.
-- H / J / K / L — alternative movement controls.
-- Hold I — show instructions.
+- Стрѣлки — движеніе шара.
+- H / J / K / L — запасное управленіе.
+- Удерживайте I — вновь явить памятку.
 
-## Project structure
+## Устройство проекта
 
-- `index.html` — page markup and stylesheet.
-- `game.js` — game lifecycle, rendering, physics integration, camera and input.
-- `library-shelves.js` — procedural bookshelf geometry.
-- `maze.js` — iterative maze generation with an injectable random source.
-- Bundled legacy files — Three.js, Box2D, jQuery and KeyboardJS.
+- `index.html` — разметка страницы и ея стили.
+- `game.js` — ходъ игры, отрисовка, физика, камера и вводъ.
+- `library-shelves.js` — построеніе книжныхъ стеллажей.
+- `maze.js` — порожденіе лабиринта.
+- Библиотеки въ составѣ проекта — Three.js, Box2D, jQuery и KeyboardJS.
 
-The legacy rendering and physics libraries are intentionally retained. Replacing them requires a separate compatibility pass.
+Устарѣвшія библиотеки отрисовки и физики сохранены намеренно. Замѣна оныхъ требуетъ отдѣльной провѣрки совместимости.
 
-## Tests
+## Испытанія
 
-Requires Node.js 20 or newer. No third-party test packages are required.
+Требуется Node.js версии 20 или новѣе. Дополнительныя пакеты не нужны.
 
 ```sh
 npm test
 ```
 
-Tests cover maze structure, connectivity, deterministic generation, input validation, browser script ordering and local asset presence. They do not replace a real WebGL browser smoke test.
+Испытанія провѣряютъ устройство лабиринта, связность проходовъ, повторяемость генераціи, обработку неверныхъ входныхъ значеній, порядокъ загрузки скриптовъ, наличие локальныхъ ресурсовъ и русификацію интерфейса. Они не замѣняютъ настоящаго испытанія игры въ браузерѣ съ WebGL.
