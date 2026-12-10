@@ -73,9 +73,9 @@ var camera         = undefined,
                 scene = new THREE.Scene();
 
                 // Warm ambient fill keeps dark wood readable between local highlights.
-                var ambientLight = new THREE.AmbientLight(0x40372f);
+                var ambientLight = new THREE.AmbientLight(0x887968);
                 scene.add(ambientLight);
-                light = new THREE.PointLight(0xffd0a0, 0.72);
+                light = new THREE.PointLight(0xffd6a0, 1.25);
                 light.position.set(1, 1, 1.4);
                 scene.add(light);
                 
@@ -90,7 +90,7 @@ var camera         = undefined,
                 var aspect = window.innerWidth/window.innerHeight;
                 camera = new THREE.PerspectiveCamera(60, aspect, 0.1, 1000);
                 // Low trailing view keeps the ball visible while showing the corridor ahead.
-                camera.position.set(1, -1.15, 1.05);
+                camera.position.set(1, -2.8, 3.4);
                 camera.lookAt(ballMesh.position);
                 scene.add(camera);
 
@@ -157,17 +157,17 @@ var camera         = undefined,
                     cameraDirectionY = velocity.y * inverseSpeed;
                 }
 
-                var cameraX = ballMesh.position.x - cameraDirectionX * 2.15;
-                var cameraY = ballMesh.position.y - cameraDirectionY * 2.15;
+                var cameraX = ballMesh.position.x - cameraDirectionX * 2.8;
+                var cameraY = ballMesh.position.y - cameraDirectionY * 2.8;
                 camera.position.x += (cameraX - camera.position.x) * 0.14;
                 camera.position.y += (cameraY - camera.position.y) * 0.14;
-                camera.position.z += (1.05 - camera.position.z) * 0.12;
+                camera.position.z += (3.4 - camera.position.z) * 0.12;
 
                 // Look slightly ahead, placing the rolling ball clearly in the foreground.
                 camera.lookAt(
-                    ballMesh.position.x + cameraDirectionX * 0.75,
-                    ballMesh.position.y + cameraDirectionY * 0.75,
-                    0.32
+                    ballMesh.position.x + cameraDirectionX * 0.65,
+                    ballMesh.position.y + cameraDirectionY * 0.65,
+                    0.25
                 );
                 light.position.x = ballMesh.position.x;
                 light.position.y = ballMesh.position.y;
@@ -186,9 +186,9 @@ var camera         = undefined,
                         createRenderWorld();
                         cameraDirectionX = 0;
                         cameraDirectionY = 1;
-                        camera.position.set(1, -1.15, 1.05);
+                        camera.position.set(1, -2.8, 3.4);
                         camera.lookAt(1, 1.75, 0.32);
-                        light.position.set(1, 1, 1.8);
+                        light.position.set(1, 1, 2.0);
                         light.intensity = 0;
                         var level = Math.floor((mazeDimension-1)/2 - 4);
                         $('#level').html('Ступень ' + level);
@@ -196,10 +196,10 @@ var camera         = undefined,
                         break;
                         
                     case 'fade in':
-                        light.intensity += 0.1 * (0.78 - light.intensity);
+                        light.intensity += 0.1 * (1.25 - light.intensity);
                         renderer.render(scene, camera);
-                        if (Math.abs(light.intensity - 0.78) < 0.05) {
-                            light.intensity = 0.78;
+                        if (Math.abs(light.intensity - 1.25) < 0.05) {
+                            light.intensity = 1.25;
                             gameState = 'play'
                         }
                         break;
