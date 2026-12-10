@@ -95,7 +95,7 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(html, /class="site-header"/);
     assert.match(html, /class="site-footer"/);
     assert.match(html, /--paper:\s*#e9e7dc/);
-    assert.match(html, /@media \(max-width: 600px\)/);
+    assert.match(html, /@media\\s*\\(max-width:\\s*600px\\)/);
     assert.match(html, /role="dialog"/);
     assert.match(html, /id="level"/);
 });
