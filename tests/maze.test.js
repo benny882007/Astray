@@ -108,10 +108,10 @@ test("HTML loads local dependencies before the extracted game modules", () => {
     assert.match(game, /Ступень /);
     assert.match(game, /new THREE\.AmbientLight\(0x66594b\)/);
     assert.match(game, /new THREE\.PointLight\(0xffd0a0, 0\.72\)/);
-    assert.match(game, /camera\\.position\\.set\\(-0\\.8, -1\\.4, 10\\.5\\)/);
+    assert.match(game, /camera\.position\.set\(-0\.8, -1\.4, 10\.5\)/);
     assert.match(game, /camera\.position\.x \+= \(ballMesh\.position\.x - 1\.8 - camera\.position\.x\) \* 0\.1/);
     assert.match(game, /camera\.position\.y \+= \(ballMesh\.position\.y - 2\.4 - camera\.position\.y\) \* 0\.1/);
-    assert.match(game, /camera\.position\.z \+= \(7\.5 - camera\.position\.z\) \* 0\.1/);
+    assert.match(game, /camera\.position\.z \+= \(10\.5 - camera\.position\.z\) \* 0\.1/);
     assert.match(game, /camera\.lookAt\(ballMesh\.position\)/);
     assert.match(game, /new THREE\.PerspectiveCamera\(60, aspect, 0\.1, 1000\)/);
     assert.match(game, /camera\.up\.set\(0, 0, 1\)/);
