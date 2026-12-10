@@ -5,6 +5,8 @@ function generate_maze_mesh(field) {
     var shelfGeometry = new THREE.Geometry();
     var brassGeometry = new THREE.Geometry();
     var bookGeometries = [];
+    var primitiveGeometryCache = {};
+    var mergeHelper = new THREE.Mesh(new THREE.Geometry());
     var woodMaterial = new THREE.MeshPhongMaterial({color: 0x493326, shininess: 28});
     var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x765034, shininess: 34});
     var brassMaterial = new THREE.MeshPhongMaterial({color: 0xb18a4d, shininess: 72});
@@ -20,31 +22,51 @@ function generate_maze_mesh(field) {
         bookGeometries[b] = new THREE.Geometry();
     }
 
+    function cachedGeometry(key, create) {
+        if (!primitiveGeometryCache[key]) {
+            primitiveGeometryCache[key] = create();
+        }
+        return primitiveGeometryCache[key];
+    }
+
     function mergeMesh(target, geometry, x, y, z, rx, ry, rz) {
-        var part = new THREE.Mesh(geometry);
-        part.position.set(x, y, z);
-        part.rotation.set(rx || 0, ry || 0, rz || 0);
-        part.updateMatrix();
-        THREE.GeometryUtils.merge(target, part);
+        mergeHelper.geometry = geometry;
+        mergeHelper.position.set(x, y, z);
+        mergeHelper.rotation.set(rx || 0, ry || 0, rz || 0);
+        mergeHelper.updateMatrix();
+        THREE.GeometryUtils.merge(target, mergeHelper);
     }
 
     function addBox(target, x, y, z, width, depth, height, rotation) {
-        mergeMesh(target, new THREE.CubeGeometry(width, depth, height),
-            x, y, z, 0, 0, rotation || 0);
+        var key = "box:" + width + ":" + depth + ":" + height;
+        var geometry = cachedGeometry(key, function () {
+            return new THREE.CubeGeometry(width, depth, height);
+        });
+        mergeMesh(target, geometry, x, y, z, 0, 0, rotation || 0);
+    }
+
+    function addCylinder(radius, length, segments) {
+        var key = "cylinder:" + radius + ":" + length + ":" + segments;
+        return cachedGeometry(key, function () {
+            return new THREE.CylinderGeometry(radius, radius, length, segments, 1);
+        });
     }
 
     function addRoundRail(target, x, y, z, length, radius, alongX) {
-        var geometry = new THREE.CylinderGeometry(radius, radius, length, 8, 1);
-        mergeMesh(target, geometry, x, y, z, 0, 0,
+        mergeMesh(target, addCylinder(radius, length, 8), x, y, z, 0, 0,
             alongX ? Math.PI / 2 : 0);
     }
 
     function addPost(x, y) {
-        var post = new THREE.CylinderGeometry(0.052, 0.065, 1.28, 10, 1);
+        var post = cachedGeometry("post:0.052:0.065:1.28:10", function () {
+            return new THREE.CylinderGeometry(0.052, 0.065, 1.28, 10, 1);
+        });
         mergeMesh(woodGeometry, post, x, y, 0.64, Math.PI / 2, 0, 0);
         // Brass collars break up the tall, plain vertical silhouette.
         for (var band = 0; band < 3; band++) {
-            var collar = new THREE.CylinderGeometry(0.069, 0.069, 0.025, 10, 1);
+            var collar = cachedGeometry("collar:0.069:0.025:10", function () {
+                return new THREE.CylinderGeometry(0.069, 0.069, 0.025, 10, 1);
+            });
             mergeMesh(brassGeometry, collar, x, y, 0.22 + band * 0.43,
                 Math.PI / 2, 0, 0);
         }
