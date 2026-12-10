@@ -168,8 +168,12 @@
                 // Create the scene object.
                 scene = new THREE.Scene();
 
-                // Add the light.
-                light= new THREE.PointLight(0xffffff, 1);
+                // Fill light keeps textured surfaces visible when shelves block the point light.
+                var ambientLight = new THREE.AmbientLight(0x777777);
+                scene.add(ambientLight);
+
+                // Local light preserves depth and highlights.
+                light = new THREE.PointLight(0xffffff, 1);
                 light.position.set(1, 1, 1.3);
                 scene.add(light);
                 
