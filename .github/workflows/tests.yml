@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refactor/library-corridors
+      - design/electro-nekrasovka
   pull_request:
     branches:
       - refactor/library-corridors
