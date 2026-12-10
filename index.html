@@ -79,6 +79,7 @@
                 // Build low, walkable bookcases instead of solid brick blocks.
                 // The four-sided shelves keep the maze readable from every corridor.
                 var woodGeometry = new THREE.Geometry();
+                var shelfGeometry = new THREE.Geometry();
                 var bookGeometries = [];
                 var woodMaterial = new THREE.MeshPhongMaterial({color: 0x68452d, shininess: 18});
                 var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x98683f, shininess: 22});
@@ -119,13 +120,18 @@
                             var shelfWidth = 0.82;
                             var shelfDepth = 0.16;
 
-                            // Shelf boards and a dark backing panel.
+                            // Back panel and shelf boards.
+                            if (horizontal) {
+                                addBox(woodGeometry, i, j + sign * 0.35, 0.68, 0.82, 0.035, 0.82);
+                            } else {
+                                addBox(woodGeometry, i + sign * 0.35, j, 0.68, 0.035, 0.82, 0.82);
+                            }
                             for (var level = 0; level < 3; level++) {
                                 var shelfZ = 0.24 + level * 0.43;
                                 if (horizontal) {
-                                    addBox(woodGeometry, faceX, faceY, shelfZ, shelfWidth, shelfDepth, 0.055);
+                                    addBox(shelfGeometry, faceX, faceY, shelfZ, shelfWidth, shelfDepth, 0.055);
                                 } else {
-                                    addBox(woodGeometry, faceX, faceY, shelfZ, shelfDepth, shelfWidth, 0.055);
+                                    addBox(shelfGeometry, faceX, faceY, shelfZ, shelfDepth, shelfWidth, 0.055);
                                 }
                             }
 
@@ -150,6 +156,7 @@
 
                 var mesh = new THREE.Object3D();
                 mesh.add(new THREE.Mesh(woodGeometry, woodMaterial));
+                mesh.add(new THREE.Mesh(shelfGeometry, shelfMaterial));
                 for (var c = 0; c < bookGeometries.length; c++) {
                     mesh.add(new THREE.Mesh(bookGeometries[c], bookMaterials[c]));
                 }
