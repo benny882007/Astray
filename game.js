@@ -73,9 +73,9 @@ var camera         = undefined,
                 scene = new THREE.Scene();
 
                 // Warm ambient fill keeps dark wood readable between local highlights.
-                var ambientLight = new THREE.AmbientLight(0x887968);
+                var ambientLight = new THREE.AmbientLight(0x66594b);
                 scene.add(ambientLight);
-                light = new THREE.PointLight(0xffd6a0, 1.25);
+                light = new THREE.PointLight(0xffd0a0, 0.72);
                 light.position.set(1, 1, 1.4);
                 scene.add(light);
                 
@@ -153,21 +153,31 @@ var camera         = undefined,
                 var speedSquared = velocity.x * velocity.x + velocity.y * velocity.y;
                 if (speedSquared > 0.0004) {
                     var inverseSpeed = 1 / Math.sqrt(speedSquared);
-                    cameraDirectionX = velocity.x * inverseSpeed;
-                    cameraDirectionY = velocity.y * inverseSpeed;
+                    var targetDirectionX = velocity.x * inverseSpeed;
+                    var targetDirectionY = velocity.y * inverseSpeed;
+                    cameraDirectionX += (targetDirectionX - cameraDirectionX) * 0.18;
+                    cameraDirectionY += (targetDirectionY - cameraDirectionY) * 0.18;
+                    var directionLength = Math.sqrt(
+                        cameraDirectionX * cameraDirectionX +
+                        cameraDirectionY * cameraDirectionY
+                    );
+                    if (directionLength > 0.0001) {
+                        cameraDirectionX /= directionLength;
+                        cameraDirectionY /= directionLength;
+                    }
                 }
 
-                var cameraX = ballMesh.position.x - cameraDirectionX * 2.8;
-                var cameraY = ballMesh.position.y - cameraDirectionY * 2.8;
-                camera.position.x += (cameraX - camera.position.x) * 0.14;
-                camera.position.y += (cameraY - camera.position.y) * 0.14;
-                camera.position.z += (3.4 - camera.position.z) * 0.12;
-
-                // Keep the ball as the exact camera target; do not look ahead of it.
+                // Rebuild the camera position from the ball every frame.
+                // This prevents positional lag from separating the camera from its target.
+                camera.position.set(
+                    ballMesh.position.x - cameraDirectionX * 2.8,
+                    ballMesh.position.y - cameraDirectionY * 2.8,
+                    3.4
+                );
                 camera.lookAt(
                     ballMesh.position.x,
                     ballMesh.position.y,
-                    0.25
+                    ballMesh.position.z
                 );
                 light.position.x = ballMesh.position.x;
                 light.position.y = ballMesh.position.y;
@@ -187,7 +197,7 @@ var camera         = undefined,
                         cameraDirectionX = 0;
                         cameraDirectionY = 1;
                         camera.position.set(1, -2.8, 3.4);
-                        camera.lookAt(1, 1.75, 0.32);
+                        camera.lookAt(ballMesh.position);
                         light.position.set(1, 1, 2.0);
                         light.intensity = 0;
                         var level = Math.floor((mazeDimension-1)/2 - 4);
@@ -196,10 +206,10 @@ var camera         = undefined,
                         break;
                         
                     case 'fade in':
-                        light.intensity += 0.1 * (1.25 - light.intensity);
+                        light.intensity += 0.1 * (0.72 - light.intensity);
                         renderer.render(scene, camera);
-                        if (Math.abs(light.intensity - 1.25) < 0.05) {
-                            light.intensity = 1.25;
+                        if (Math.abs(light.intensity - 0.72) < 0.05) {
+                            light.intensity = 0.72;
                             gameState = 'play'
                         }
                         break;
