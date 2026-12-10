@@ -163,10 +163,10 @@ var camera         = undefined,
                 camera.position.y += (cameraY - camera.position.y) * 0.14;
                 camera.position.z += (3.4 - camera.position.z) * 0.12;
 
-                // Look slightly ahead, placing the rolling ball clearly in the foreground.
+                // Keep the ball as the exact camera target; do not look ahead of it.
                 camera.lookAt(
-                    ballMesh.position.x + cameraDirectionX * 0.65,
-                    ballMesh.position.y + cameraDirectionY * 0.65,
+                    ballMesh.position.x,
+                    ballMesh.position.y,
                     0.25
                 );
                 light.position.x = ballMesh.position.x;
