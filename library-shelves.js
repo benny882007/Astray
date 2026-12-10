@@ -4,12 +4,14 @@ function generate_maze_mesh(field) {
     var woodGeometry = new THREE.Geometry();
     var shelfGeometry = new THREE.Geometry();
     var brassGeometry = new THREE.Geometry();
+    var panelGeometry = new THREE.Geometry();
     var bookGeometries = [];
     var primitiveGeometryCache = {};
     var mergeHelper = new THREE.Mesh(new THREE.Geometry());
-    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x493326, shininess: 28});
-    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x765034, shininess: 34});
-    var brassMaterial = new THREE.MeshPhongMaterial({color: 0xb18a4d, shininess: 72});
+    var woodMaterial = new THREE.MeshPhongMaterial({color: 0x3b1f19, shininess: 34});
+    var shelfMaterial = new THREE.MeshPhongMaterial({color: 0x70412b, shininess: 42});
+    var brassMaterial = new THREE.MeshPhongMaterial({color: 0xb78d4b, shininess: 78});
+    var panelMaterial = new THREE.MeshPhongMaterial({color: 0x1d3028, shininess: 18});
     var bookMaterials = [
         new THREE.MeshPhongMaterial({color: 0x672b32, shininess: 24}),
         new THREE.MeshPhongMaterial({color: 0x25463d, shininess: 22}),
@@ -50,6 +52,15 @@ function generate_maze_mesh(field) {
         return cachedGeometry(key, function () {
             return new THREE.CylinderGeometry(radius, radius, length, segments, 1);
         });
+    }
+
+    function addArch(target, x, y, z, verticalFace, radius, tube) {
+        var key = "arch:" + radius + ":" + tube;
+        var geometry = cachedGeometry(key, function () {
+            return new THREE.TorusGeometry(radius, tube, 6, 16, Math.PI);
+        });
+        mergeMesh(target, geometry, x, y, z, Math.PI / 2,
+            0, verticalFace ? Math.PI / 2 : 0);
     }
 
     function addRoundRail(target, x, y, z, length, radius, alongX) {
@@ -95,12 +106,18 @@ function generate_maze_mesh(field) {
                 var backX = horizontal ? i : i + sign * 0.35;
                 var backY = horizontal ? j + sign * 0.35 : j;
 
-                // Recessed walnut back panel, framed by narrow mouldings.
+                // Deep green inset panels echo the library's upholstered wall bays.
                 if (horizontal) {
-                    addBox(woodGeometry, backX, backY, 0.69, 0.76, 0.035, 0.78);
+                    addBox(panelGeometry, backX, backY, 0.69, 0.76, 0.025, 0.78);
                 } else {
-                    addBox(woodGeometry, backX, backY, 0.69, 0.035, 0.76, 0.78);
+                    addBox(panelGeometry, backX, backY, 0.69, 0.025, 0.76, 0.78);
                 }
+
+                // A raised mahogany arch and fine gilt inner bead crown each bay.
+                addArch(woodGeometry, horizontal ? i : faceX,
+                    horizontal ? faceY : j, 1.34, !horizontal, 0.385, 0.052);
+                addArch(brassGeometry, horizontal ? i : faceX,
+                    horizontal ? faceY : j, 1.34, !horizontal, 0.325, 0.012);
 
                 for (var level = 0; level < 3; level++) {
                     var shelfZ = 0.24 + level * 0.43;
@@ -161,6 +178,7 @@ function generate_maze_mesh(field) {
     mesh.add(new THREE.Mesh(woodGeometry, woodMaterial));
     mesh.add(new THREE.Mesh(shelfGeometry, shelfMaterial));
     mesh.add(new THREE.Mesh(brassGeometry, brassMaterial));
+    mesh.add(new THREE.Mesh(panelGeometry, panelMaterial));
     for (var c = 0; c < bookGeometries.length; c++) {
         mesh.add(new THREE.Mesh(bookGeometries[c], bookMaterials[c]));
     }
