@@ -149,10 +149,12 @@ function generate_maze_mesh(field) {
                 }
 
                 // A raised mahogany arch and fine gilt inner bead crown each bay.
+                // Keep the arch inside the shelf bay: oversized torus trim
+                // protrudes beyond the wall and reads as repeated loose rings.
                 addArch(woodGeometry, horizontal ? i : faceX,
-                    horizontal ? faceY : j, 1.34, !horizontal, 0.385, 0.052);
+                    horizontal ? faceY : j, 1.315, !horizontal, 0.295, 0.026);
                 addArch(brassGeometry, horizontal ? i : faceX,
-                    horizontal ? faceY : j, 1.34, !horizontal, 0.325, 0.012);
+                    horizontal ? faceY : j, 1.315, !horizontal, 0.265, 0.007);
 
                 for (var level = 0; level < 3; level++) {
                     var shelfZ = 0.24 + level * 0.43;
